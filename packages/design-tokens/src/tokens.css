@@ -102,3 +102,139 @@
     transition: none;
   }
 }
+
+/* Interactive blinking kawaii laundry mascots */
+.k-svg {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--lf-ease-soft);
+}
+.k-svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.k-svg.is-interactive {
+  cursor: pointer;
+}
+.k-svg .k-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-blink 4.6s infinite;
+}
+.k-svg .k-happy-eyes,
+.k-svg .k-grin {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.k-svg .k-smile {
+  transition: opacity 0.2s ease;
+}
+.k-svg.is-interactive:hover .k-eyes,
+.k-svg.is-interactive:hover .k-smile,
+.k-svg.is-happy .k-eyes,
+.k-svg.is-happy .k-smile {
+  opacity: 0;
+}
+.k-svg.is-interactive:hover .k-happy-eyes,
+.k-svg.is-interactive:hover .k-grin,
+.k-svg.is-happy .k-happy-eyes,
+.k-svg.is-happy .k-grin {
+  opacity: 1;
+}
+.k-svg.is-interactive:hover {
+  transform: scale(1.09) rotate(-4deg);
+}
+.k-svg.is-pop svg {
+  animation: k-pop 0.55s var(--lf-ease-soft);
+}
+.k-svg .k-steam path {
+  animation: k-steam 2.2s ease-in-out infinite;
+}
+.k-svg .k-steam path:nth-child(2) { animation-delay: 0.35s; }
+.k-svg .k-steam path:nth-child(3) { animation-delay: 0.7s; }
+.k-svg .k-bubbles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-float 2.6s ease-in-out infinite alternate;
+}
+.k-svg .k-bubbles circle:nth-child(2) { animation-delay: 0.5s; }
+.k-svg .k-bubbles circle:nth-child(3) { animation-delay: 1s; }
+.k-svg .k-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-pulse 1.9s ease-in-out infinite;
+}
+.k-svg .k-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-twinkle 2.4s ease-in-out infinite;
+}
+.k-svg .k-bob {
+  animation: k-bob 2.2s ease-in-out infinite alternate;
+}
+.k-svg .k-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: k-sway 3.2s ease-in-out infinite alternate;
+}
+.k-svg .k-sway-alt {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: k-sway 3.6s ease-in-out -1.4s infinite alternate;
+}
+.k-svg .k-spin-slow {
+  animation: k-spin-slow 16s linear infinite;
+}
+.k-svg .k-drive {
+  animation: k-drive 1.1s ease-in-out infinite alternate;
+}
+.k-svg .k-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-spin-slow 5s linear infinite;
+}
+
+@keyframes k-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes k-pop {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.2, 0.84) rotate(-5deg); }
+  62% { transform: scale(0.92, 1.1) rotate(4deg); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes k-steam {
+  0%, 100% { opacity: 0.35; transform: translateY(2px); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+@keyframes k-float {
+  from { transform: translateY(2px) scale(0.95); }
+  to { transform: translateY(-5px) scale(1.06); }
+}
+@keyframes k-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes k-twinkle {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.65; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+@keyframes k-bob {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(3px); }
+}
+@keyframes k-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@keyframes k-spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes k-drive {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2.5px); }
+}

@@ -43,4 +43,7 @@ export type { OrderTrackerProps, OrderTrackerLabels } from './components/OrderTr
 export { ContactFooter } from './components/ContactFooter';
 export type { ContactFooterProps } from './components/ContactFooter';
 
+export { KawaiiIcon } from './components/KawaiiIcon';
+export type { KawaiiIconName, KawaiiIconProps } from './components/KawaiiIcon';
+
 export { useReveal } from './hooks/useReveal';
