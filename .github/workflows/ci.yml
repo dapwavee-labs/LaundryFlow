@@ -1,0 +1,35 @@
+name: LaundryFlow CI
+
+on:
+  push:
+    branches: [main, "dev/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck UI Preview
+        run: npm run typecheck --workspace=apps/ui-preview
+
+      - name: Build UI Preview (21st.dev Edition)
+        run: npm run build --workspace=apps/ui-preview
+
+      - name: Typecheck Fullstack App
+        run: npm run typecheck --workspace=apps/fullstack
+
+      - name: Build Fullstack App (BeliSC Edition)
+        run: npm run build --workspace=apps/fullstack

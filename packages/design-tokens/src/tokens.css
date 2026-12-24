@@ -1,0 +1,104 @@
+/* DapLaundry / LaundryFlow Design Tokens
+ * Editorial calm laundry aesthetic — Manrope + Instrument Serif
+ * Buyers can override brand colors directly via :root or BusinessConfig.
+ */
+
+:root {
+  /* Core brand palette (default demo: DapLaundry) */
+  --lf-navy: #183153;
+  --lf-navy-soft: #24416b;
+  --lf-teal: #287d80;
+  --lf-teal-hover: #21676a;
+  --lf-soft-blue: #dceaf4;
+  --lf-soft-blue-tint: #ebf3f9;
+  --lf-off-white: #f8fafc;
+  --lf-surface: #ffffff;
+  --lf-charcoal: #202b36;
+  --lf-muted: #5a6978;
+  --lf-line: rgba(24, 49, 83, 0.11);
+  --lf-line-strong: rgba(24, 49, 83, 0.18);
+  --lf-accent-warm: #f3e4b8;
+
+  /* Semantic tokens */
+  --lf-bg: var(--lf-off-white);
+  --lf-paper: var(--lf-surface);
+  --lf-ink: var(--lf-navy);
+  --lf-text: var(--lf-charcoal);
+  --lf-primary: var(--lf-teal);
+  --lf-primary-ink: #f4fbfb;
+
+  /* Typography */
+  --lf-font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --lf-font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Layout & Radii (Mintbloom-inspired framed editorial canvas) */
+  --lf-maxw: 1320px;
+  --lf-pad: clamp(16px, 4.4vw, 68px);
+  --lf-frame: 10px;
+  --lf-radius-lg: clamp(20px, 2.2vw, 30px);
+  --lf-radius-md: 18px;
+  --lf-radius-sm: 12px;
+  --lf-section-y: clamp(64px, 7.5vw, 112px);
+
+  /* Motion */
+  --lf-ease: cubic-bezier(0.65, 0, 0.2, 1);
+  --lf-ease-soft: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --lf-shadow-card: 0 10px 30px -16px rgba(24, 49, 83, 0.16);
+  --lf-shadow-float: 0 22px 54px -20px rgba(24, 49, 83, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--lf-font-sans);
+    background-color: var(--lf-bg);
+    color: var(--lf-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--lf-bg);
+    color: var(--lf-text);
+  }
+}
+
+.lf-serif {
+  font-family: var(--lf-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.lf-container {
+  width: 100%;
+  max-width: var(--lf-maxw);
+  margin-inline: auto;
+  padding-inline: var(--lf-pad);
+}
+
+/* Smooth reveal animation helper */
+.lf-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--lf-ease-soft),
+    transform 0.65s var(--lf-ease-soft);
+}
+
+.lf-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

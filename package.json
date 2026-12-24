@@ -1,0 +1,23 @@
+{
+  "name": "laundryflow-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DapWave dual-product monorepo for LaundryFlow (Fullstack Edition + UI Template Edition). Demo brand: DapLaundry.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:ui": "npm run dev --workspace=apps/ui-preview",
+    "dev:fullstack": "npm run dev --workspace=apps/fullstack",
+    "build:ui": "npm run build --workspace=apps/ui-preview",
+    "build:fullstack": "npm run build --workspace=apps/fullstack",
+    "build": "npm run build:ui && npm run build:fullstack",
+    "typecheck": "npm run typecheck --workspace=apps/ui-preview && npm run typecheck --workspace=apps/fullstack",
+    "package:ui": "node scripts/package-ui.mjs",
+    "package:fullstack": "node scripts/package-fullstack.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
