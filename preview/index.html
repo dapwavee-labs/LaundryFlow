@@ -202,6 +202,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
 .motion .trust__track{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:0}
 .trust__track li{display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(18px,1.7vw,24px);font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:color-mix(in oklab,var(--ink) 80%,var(--bg))}
 .trust__track img{width:28px;height:28px}
+.trust__dot{width:7px;height:7px;border-radius:99px;background:var(--accent-ink);opacity:.45;flex:0 0 auto}
 
 /* statement with inline photo pills */
 .say{padding:calc(var(--sec)*.8) 0 var(--sec)}
@@ -457,7 +458,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
 /* FAQ accordion */
 .faq__in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:40px clamp(32px,6vw,100px);align-items:start}
 .faq__head{position:sticky;top:110px;display:grid;gap:22px;justify-items:start}
-.ask{display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:22px;background:var(--paper)}
+.ask{display:inline-flex;align-items:center;gap:14px;padding:12px 20px;border-radius:20px;background:var(--paper)}
 .ask img{width:52px;height:52px;object-fit:contain;padding:6px;border-radius:14px;background:var(--mint-2)}
 .ask b{display:block;font-size:15px}
 .ask span{font-size:13px;color:var(--muted)}
@@ -788,9 +789,6 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
         <div class="fx-item fx-mascot" data-mascot data-depth="0.048" title="Ketuk untuk kilauan!">
           <div class="fx-mascot__in"><img src="images/icons/washer.png" alt="" class="k-ic" /></div>
         </div>
-        <div class="fx-item fx-bottle" data-depth="0.04">
-          <div class="fx-bottle__in"><img src="images/icons/detergent.png" alt="" class="k-ic" /></div>
-        </div>
         <div class="fx-item fx-ticket" data-depth="0.055"><div class="fx-ticket__in"><span>Gratis jemput</span><b>Order di atas 5 kg</b></div></div>
         <div class="fx-item fx-spark fx-spark--1" data-depth="0.068"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
         <div class="fx-item fx-spark fx-spark--2" data-depth="-0.05"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
@@ -843,11 +841,11 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
   <section class="trust" aria-label="Keunggulan">
     <div class="trust__row">
       <ul class="trust__track" data-marquee>
-        <li><img src="images/icons/washer.png" alt="" class="k-ic" />Cuci terpisah per pelanggan</li>
-        <li><img src="images/icons/spray.png" alt="" class="k-ic" />Detergen aman &amp; lembut di kulit</li>
-        <li><img src="images/icons/iron.png" alt="" class="k-ic" />Setrika uap licin &amp; rapi</li>
-        <li><img src="images/icons/pickup-van.png" alt="" class="k-ic" />Antar-jemput hari yang sama</li>
-        <li><img src="images/icons/clothesline.png" alt="" class="k-ic" />Wangi, lembut &amp; siap pakai</li>
+        <li><span class="trust__dot" aria-hidden="true"></span>Cuci terpisah per pelanggan</li>
+        <li><span class="trust__dot" aria-hidden="true"></span>Detergen aman &amp; lembut di kulit</li>
+        <li><span class="trust__dot" aria-hidden="true"></span>Setrika uap licin &amp; rapi</li>
+        <li><span class="trust__dot" aria-hidden="true"></span>Antar-jemput hari yang sama</li>
+        <li><span class="trust__dot" aria-hidden="true"></span>Wangi, lembut &amp; siap pakai</li>
       </ul>
     </div>
   </section>
@@ -1011,10 +1009,10 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
           <p class="visit__num" aria-hidden="true"><span class="visit__now">01</span><small> / 04</small></p>
         </div>
         <ol class="visit__steps">
-          <li class="vstep is-on"><span class="vstep__time">Langkah 01</span><div class="vstep__head"><img src="images/icons/laundry-bag.png" alt="" class="k-ic" /><h3 class="vstep__title">Pilih layanan &amp; pesan</h3></div><p>Pilih cuci &amp; lipat, cuci &amp; setrika, atau express secara online. Bisa dijemput ke rumah atau antar langsung ke outlet.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Draft pesanan instan via WhatsApp</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Harga per kg jelas &amp; transparan</li></ul></li>
-          <li class="vstep"><span class="vstep__time">Langkah 02</span><div class="vstep__head"><img src="images/icons/soak-tub.png" alt="" class="k-ic" /><h3 class="vstep__title">Cek &amp; timbang bersama</h3></div><p>Kami pilah warna, periksa saku, bersihkan noda membandel, dan konfirmasi berat akhir sebelum mesin dinyalakan.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>1 mesin khusus per order</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Detergen lembut aman serat kain</li></ul></li>
-          <li class="vstep"><span class="vstep__time">Langkah 03</span><div class="vstep__head"><img src="images/icons/ironing-board.png" alt="" class="k-ic" /><h3 class="vstep__title">Cuci, kering &amp; setrika uap</h3></div><p>Pengeringan bersuhu tepat dan setrika uap rapi menjaga pakaian tetap lembut, cerah, dan bebas kusut.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Update progres secara berkala</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Nota digital dikirim ke WhatsApp</li></ul></li>
-          <li class="vstep"><span class="vstep__time">Langkah 04</span><div class="vstep__head"><img src="images/icons/folded-shirt.png" alt="" class="k-ic" /><h3 class="vstep__title">Dikemas rapi &amp; diantar</h3></div><p>Dikemas dalam bungkus pelindung bersih dan diantar kembali ke depan pintu Anda, siap digantung atau dipakai.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Notifikasi siap kirim via WhatsApp</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Garansi setrika ulang gratis</li></ul></li>
+          <li class="vstep is-on"><span class="vstep__time">Langkah 01</span><div class="vstep__head"><h3 class="vstep__title">Pilih layanan &amp; pesan</h3></div><p>Pilih cuci &amp; lipat, cuci &amp; setrika, atau express secara online. Bisa dijemput ke rumah atau antar langsung ke outlet.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Draft pesanan instan via WhatsApp</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Harga per kg jelas &amp; transparan</li></ul></li>
+          <li class="vstep"><span class="vstep__time">Langkah 02</span><div class="vstep__head"><h3 class="vstep__title">Cek &amp; timbang bersama</h3></div><p>Kami pilah warna, periksa saku, bersihkan noda membandel, dan konfirmasi berat akhir sebelum mesin dinyalakan.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>1 mesin khusus per order</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Detergen lembut aman serat kain</li></ul></li>
+          <li class="vstep"><span class="vstep__time">Langkah 03</span><div class="vstep__head"><h3 class="vstep__title">Cuci, kering &amp; setrika uap</h3></div><p>Pengeringan bersuhu tepat dan setrika uap rapi menjaga pakaian tetap lembut, cerah, dan bebas kusut.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Update progres secara berkala</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Nota digital dikirim ke WhatsApp</li></ul></li>
+          <li class="vstep"><span class="vstep__time">Langkah 04</span><div class="vstep__head"><h3 class="vstep__title">Dikemas rapi &amp; diantar</h3></div><p>Dikemas dalam bungkus pelindung bersih dan diantar kembali ke depan pintu Anda, siap digantung atau dipakai.</p><ul><li><span class="tick"><svg><use href="#i-check"/></svg></span>Notifikasi siap kirim via WhatsApp</li><li><span class="tick"><svg><use href="#i-check"/></svg></span>Garansi setrika ulang gratis</li></ul></li>
         </ol>
       </div>
     </div>
@@ -1042,7 +1040,6 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
         <article class="bx bx--count">
           <span class="punch" aria-hidden="true"></span>
           <div><p class="bx__big" data-count="18420">18.420</p><p class="bx__label">Contoh total keranjang dicuci &amp; dilipat (data demo)</p></div>
-          <div class="emos"><img src="images/icons/washer.png" alt="" /><img src="images/icons/basket.png" alt="" /><img src="images/icons/socks.png" alt="" /><img src="images/icons/towels.png" alt="" /></div>
         </article>
         <article class="bx bx--wait tix-y">
           <div class="wait__stat"><span class="pill pill--ink">Express</span><p class="bx__big"><span data-count="6">6</span> jam</p><p class="bx__label">Estimasi rata-rata layanan express dari jemput sampai antar</p></div>
@@ -1061,28 +1058,28 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
       </div>
       <ul class="badges">
         <li class="badge badge--a" style="--tone:var(--mint);--lan:var(--teal)"><div class="badge__body"><div class="badge__card">
-          <div class="badge__band"><span class="badge__org"><img src="images/icons/washer.png" alt="" />DapLaundry</span><span class="badge__kind">Founder</span></div>
+          <div class="badge__band"><span class="badge__org">DapLaundry</span><span class="badge__kind">Founder</span></div>
           <figure class="badge__photo"><img src="images/studio-team.jpg" alt="Nadia Pratama" /></figure>
           <h3 class="badge__name">Nadia Pratama</h3><p class="badge__role">Founder &amp; Quality Control</p>
           <ul class="badge__langs"><li>Perawatan Kain</li><li>QC</li></ul>
           <div class="badge__foot"><span>ID DL-001</span><span>★ 5.0</span></div>
         </div></div></li>
         <li class="badge badge--b" style="--tone:var(--sky);--lan:#183153"><div class="badge__body"><div class="badge__card">
-          <div class="badge__band"><span class="badge__org"><img src="images/icons/iron.png" alt="" />DapLaundry</span><span class="badge__kind">Setrika</span></div>
+          <div class="badge__band"><span class="badge__org">DapLaundry</span><span class="badge__kind">Setrika</span></div>
           <figure class="badge__photo"><img src="images/team-raka.jpg" alt="Raka Wijaya, Spesialis Setrika Uap" /></figure>
           <h3 class="badge__name">Raka Wijaya</h3><p class="badge__role">Spesialis Setrika Uap</p>
           <ul class="badge__langs"><li>Kemeja</li><li>Jas</li></ul>
           <div class="badge__foot"><span>ID DL-004</span><span>★ 4.9</span></div>
         </div></div></li>
         <li class="badge badge--c" style="--tone:var(--butter);--lan:#8a6a1d"><div class="badge__body"><div class="badge__card">
-          <div class="badge__band"><span class="badge__org"><img src="images/icons/spray.png" alt="" />DapLaundry</span><span class="badge__kind">Noda</span></div>
+          <div class="badge__band"><span class="badge__org">DapLaundry</span><span class="badge__kind">Noda</span></div>
           <figure class="badge__photo"><img src="images/team-sari.jpg" alt="Sari Kusuma, Spesialis Noda & Kain Halus" /></figure>
           <h3 class="badge__name">Sari Kusuma</h3><p class="badge__role">Spesialis Noda &amp; Kain Halus</p>
           <ul class="badge__langs"><li>Sutra</li><li>Linen</li></ul>
           <div class="badge__foot"><span>ID DL-008</span><span>★ 4.9</span></div>
         </div></div></li>
         <li class="badge badge--d" style="--tone:var(--blush);--lan:#a4584a"><div class="badge__body"><div class="badge__card">
-          <div class="badge__band"><span class="badge__org"><img src="images/icons/pickup-van.png" alt="" />DapLaundry</span><span class="badge__kind">Kurir</span></div>
+          <div class="badge__band"><span class="badge__org">DapLaundry</span><span class="badge__kind">Kurir</span></div>
           <figure class="badge__photo"><img src="images/team-bima.jpg" alt="Bima Saputra, Koordinator Antar-Jemput" /></figure>
           <h3 class="badge__name">Bima Saputra</h3><p class="badge__role">Koordinator Antar-Jemput</p>
           <ul class="badge__langs"><li>Same-Day</li><li>Rute</li></ul>
@@ -1134,7 +1131,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
       </div>
       <div class="plans" data-receipts>
         <div class="printer"><div class="printer__clip"><article class="receipt">
-          <p class="receipt__top"><span class="receipt__brand"><img src="images/icons/washer.png" alt="" />DapLaundry</span><span>No. 0101</span></p>
+          <p class="receipt__top"><span class="receipt__brand">DapLaundry</span><span>No. 0101</span></p>
           <p class="receipt__meta"><span>Paket kiloan</span><span>Tunai · Transfer</span></p>
           <div class="receipt__head"><h3 class="receipt__name">Cuci &amp; Lipat</h3></div>
           <p class="receipt__for">Pakaian harian, dicuci terpisah dan dilipat rapi.</p>
@@ -1147,11 +1144,11 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
             <li><span>Lacak status</span><i></i><b>Tersedia</b></li>
           </ul>
           <a class="btn btn--ghost" href="#order-tracking">Pesan Cuci &amp; Lipat<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
-          <div class="receipt__foot"><span class="receipt__thanks">Bersih &amp; nyaman.</span><img class="receipt__emo" src="images/icons/basket.png" alt="" /></div>
+          <div class="receipt__foot"><span class="receipt__thanks">Bersih &amp; nyaman.</span></div>
         </article></div></div>
 
         <div class="printer"><div class="printer__clip"><article class="receipt receipt--hi">
-          <p class="receipt__top"><span class="receipt__brand"><img src="images/icons/iron.png" alt="" />DapLaundry</span><span>No. 0102</span></p>
+          <p class="receipt__top"><span class="receipt__brand">DapLaundry</span><span>No. 0102</span></p>
           <p class="receipt__meta"><span>Paling laris</span><span>Tunai · Transfer</span></p>
           <div class="receipt__head"><h3 class="receipt__name">Cuci &amp; Setrika</h3><span class="receipt__badge">Populer</span></div>
           <p class="receipt__for">Dicuci bersih, diberi pewangi, dan disetrika uap siap pakai.</p>
@@ -1164,11 +1161,11 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
             <li><span>Kemasan rapi</span><i></i><b>Termasuk</b></li>
           </ul>
           <a class="btn" href="#order-tracking">Pesan Cuci &amp; Setrika<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
-          <div class="receipt__foot"><span class="receipt__thanks">Rapi setiap hari.</span><img class="receipt__emo" src="images/icons/ironing-board.png" alt="" /></div>
+          <div class="receipt__foot"><span class="receipt__thanks">Rapi setiap hari.</span></div>
         </article></div></div>
 
         <div class="printer"><div class="printer__clip"><article class="receipt">
-          <p class="receipt__top"><span class="receipt__brand"><img src="images/icons/hanger-shirt.png" alt="" />DapLaundry</span><span>No. 0103</span></p>
+          <p class="receipt__top"><span class="receipt__brand">DapLaundry</span><span>No. 0103</span></p>
           <p class="receipt__meta"><span>Per satuan</span><span>Tunai · Transfer</span></p>
           <div class="receipt__head"><h3 class="receipt__name">Dry &amp; Bedcover</h3></div>
           <p class="receipt__for">Jas, blazer, kain sutra, bedcover, dan linen tebal.</p>
@@ -1181,7 +1178,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
             <li><span>Gantung / lipat</span><i></i><b>Bebas pilih</b></li>
           </ul>
           <a class="btn btn--ghost" href="#order-tracking">Pesan Perawatan Khusus<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
-          <div class="receipt__foot"><span class="receipt__thanks">Lembut maksimal.</span><img class="receipt__emo" src="images/icons/laundry-bag.png" alt="" /></div>
+          <div class="receipt__foot"><span class="receipt__thanks">Lembut maksimal.</span></div>
         </article></div></div>
       </div>
     </div>
@@ -1194,7 +1191,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
         <p class="eyebrow">FAQ</p>
         <h2 class="h2">Pertanyaan umum, jawaban <em>jelas</em></h2>
         <p class="lead">Semua yang sering ditanyakan pelanggan sebelum memesan penjemputan pertama.</p>
-        <div class="ask"><img src="images/icons/spray.png" alt="" /><div><b>Masih ada pertanyaan?</b><span>Chat kami via WhatsApp kapan saja</span></div></div>
+        <div class="ask"><div><b>Masih ada pertanyaan?</b><span>Chat kami via WhatsApp kapan saja</span></div></div>
       </div>
       <div class="faq__list" data-faq>
         <article class="qa is-open"><button class="qa__btn" type="button" aria-expanded="true">Apakah pakaian saya dicampur dengan pelanggan lain?<span class="qa__ic"><svg><use href="#i-plus"/></svg></span></button><div class="qa__panel"><div><p class="qa__a">Tidak pernah. Setiap pesanan dicuci dan dikeringkan dalam satu mesin khusus agar tetap higienis dan tidak ada pakaian yang tertukar.</p></div></div></article>
@@ -1307,7 +1304,6 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
   <div class="wrap">
     <div class="foot__top">
       <h2 class="foot__big">Siap kapan pun <em>keranjang</em> Anda penuh.</h2>
-      <div class="foot__mascot" data-mascot aria-hidden="true"><img src="images/icons/clothesline.png" alt="" class="k-ic" /></div>
     </div>
     <div class="foot__row">
       <a class="spin" href="#order-tracking" aria-label="Pesan laundry">
