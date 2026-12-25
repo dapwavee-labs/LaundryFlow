@@ -8,7 +8,7 @@ The customer-facing website built inside this repository uses **DapLaundry** as 
 | Output | Target Marketplace | Language | Folder | Backend Required |
 | --- | --- | --- | --- | --- |
 | **Output A: Fullstack Edition** (`LaundryFlow-Fullstack.zip`) | BeliSC & DapCode | Bahasa Indonesia | `apps/fullstack/` | Supabase (Auth + PostgreSQL) |
-| **Output B: UI Template Edition** (`LaundryFlow-UI-Template.zip`) | 21st.dev (International) | English | `apps/ui-preview/` | None (100% standalone UI + mock data) |
+| **Output B: UI Template Edition** (`LaundryFlow-UI-Template.zip`) | Payhip (International) | English | `apps/ui-preview/` | None (100% standalone UI + mock data) |
 
 ## Repository Structure
 
