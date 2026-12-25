@@ -53,9 +53,36 @@ Default palette (CSS variables in `tokens.css`):
 - Charcoal: `#202B36`
 - Fonts: `Manrope` + `Instrument Serif`
 
-## Mock Data Notice
+## Animations Included
 
-Order requests and tracking codes (`DL-2026-8F4K`, last 4 digits `4821`) use **local mock data only** for visual demonstration. No real backend or personal data is included.
+- **Hero 3D cursor-follow parallax** with mascot eye-gaze tracking (mouse/desktop) and arch window scroll reveal
+- **Scroll-driven horizontal Services track** stopping cleanly at card `06` + CTA
+- **Interactive Before/After Fabric Care slider** with auto-sweep and sparkle particles on the "After" side
+- **Animated Track Record bento counters** (`0 → target`), ring fill, and bar chart rise
+- **Receipt-printing Pricing cards** sliding out of the dark printer bar
+- **16 blinking SVG kawaii mascots** (`<KawaiiIcon />`) with hover smile and click pop + sparkle bursts
+- **Accessibility:** respects `prefers-reduced-motion: reduce` automatically
+
+## Deployment Guide
+
+### Option 1: Vercel (Recommended for React/Vite)
+1. Push your customized folder to GitHub.
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the repo.
+3. Keep default Vite settings (`Build command: npm run build`, `Output directory: dist`).
+4. Click **Deploy**.
+
+### Option 2: Netlify
+1. Run `npm run build` locally (or connect GitHub repo in Netlify).
+2. Drag & drop the `dist/` folder into [app.netlify.com/drop](https://app.netlify.com/drop).
+
+### Option 3: Static HTML Preview (`demo-preview/`)
+Upload `demo-preview/index.html` and the `demo-preview/images/` folder (or the self-contained single-file HTML) to GitHub Pages, Cloudflare Pages, or any static host.
+
+## Mock Data & WhatsApp Order Notice
+
+- **Order Request Form (no backend):** builds a pre-filled `https://wa.me/...` WhatsApp message so orders are sent directly to your business WhatsApp without claiming automatic database storage.
+- **Order Tracking (`DL-2026-8F4K`, last 4 digits `4821`):** interactive **UI demo using sample data only**. Replace with your own backend API or Supabase RPC if you need live tracking.
+- **Ratings, review counts, testimonials & stats** shown in the preview are **sample demo content** — replace them with your verified business data before going live.
 
 ## Payhip Distribution Note
 

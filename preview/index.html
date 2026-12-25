@@ -751,7 +751,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
           <span class="chip__score">4.9</span>
           <span class="chip__meta">
             <span class="chip__stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <span>840+ happy customers</span>
+            <span>840+ demo reviews</span>
           </span>
         </div></div>
 
@@ -963,8 +963,8 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
       </div>
       <div class="bento">
         <article class="bx bx--rating tix-x">
-          <div class="bx__head"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span class="stamp">Verified Reviews</span></div>
-          <div><p class="bx__big" data-count="4.9">4.9</p><p class="bx__label">Average from 840+ local Google reviews</p></div>
+          <div class="bx__head"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span class="stamp">Demo Sample</span></div>
+          <div><p class="bx__big" data-count="4.9">4.9</p><p class="bx__label">Sample rating — replace with your verified Google reviews</p></div>
           <blockquote class="bx__quote">“Shirts come back crisper than my own iron has ever managed.”<span>Dina R., weekly customer</span></blockquote>
         </article>
         <article class="bx bx--ring">
@@ -1032,7 +1032,7 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
       <div class="rev__copy">
         <p class="eyebrow">Reviews</p>
         <h2 class="h2">Neighbors who stopped <em>spending</em> Sundays ironing</h2>
-        <div class="score"><b>4.9</b><div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span>840+ Google reviews</span></div></div>
+        <div class="score"><b>4.9</b><div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><span>Sample demo reviews</span></div></div>
         <a class="btn btn--ghost" href="#order-tracking">Book your first pickup<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
       <div class="rev__cols">
@@ -1209,27 +1209,28 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
           <div class="estimate-meta">
             <div class="estimate-top"><p class="book__sum" id="orderSummary">$13.60</p><span class="free-pill" id="freePill">Free pickup</span></div>
             <small id="orderSub">Wash &amp; Iron · 4 kg · Today 09:00</small>
+            <small style="display:block;margin-top:2px;opacity:.75">Sends your pre-filled order directly to WhatsApp (no backend required).</small>
           </div>
-          <button class="btn" type="submit">Confirm Request<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="btn" type="submit">Order via WhatsApp<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></button>
         </div>
         <div class="toast-msg" id="orderToast"></div>
       </form>
 
       <div class="tracker-card" id="contact">
         <img class="tracker-card__bg" src="images/studio-team.jpg" alt="" aria-hidden="true" />
-        <p class="eyebrow">Track Order</p>
+        <p class="eyebrow">Track Order · Interactive Demo</p>
         <h2>Check your laundry <em>progress</em></h2>
-        <p class="sub">Enter your order code and the last 4 digits of your phone number. Personal details stay private.</p>
+        <p class="sub">Interactive UI preview using <b>sample data only</b>. No live backend is connected in this static template edition.</p>
         <form class="tracker-form" id="trackForm">
           <input type="text" id="trackCode" placeholder="Order code (e.g. DL-2026-8F4K)" required />
           <input type="text" id="trackPhone" placeholder="Last 4 digits of phone (e.g. 4821)" maxlength="4" required />
-          <button class="btn" style="--base:#fff;--fillc:var(--mint);color:#183153;justify-self:start" type="submit">Track Order<span class="btn__ic" style="background:var(--ink);color:#fff"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="btn" style="--base:#fff;--fillc:var(--mint);color:#183153;justify-self:start" type="submit">Preview Demo Status<span class="btn__ic" style="background:var(--ink);color:#fff"><svg><use href="#i-arrow"/></svg></span></button>
         </form>
-        <p class="tracker-demo">Try demo order: <button type="button" id="fillDemoBtn">DL-2026-8F4K · 4821</button></p>
+        <p class="tracker-demo">Try sample demo order: <button type="button" id="fillDemoBtn">DL-2026-8F4K · 4821</button></p>
         <div class="tracker-result" id="trackResult" style="display:none"></div>
         <dl class="visit-mini">
-          <div><dt>Studio</dt><dd>42 Harbor Lane, Suite B<br/>Open Mon–Sun, 07:00–21:00</dd></div>
-          <div><dt>WhatsApp</dt><dd>+62 812-0000-1234<br/>hello@daplaundry.example</dd></div>
+          <div><dt>Studio (Demo)</dt><dd data-brand="address">42 Harbor Lane, Suite B<br/>Open Mon–Sun, 07:00–21:00</dd></div>
+          <div><dt>WhatsApp (Demo)</dt><dd data-brand="contact">+1 (555) 019-2026<br/>hello@daplaundry.example</dd></div>
         </dl>
       </div>
     </div>
@@ -1260,9 +1261,31 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
+/* =====================================================================
+ * EASY BRAND CUSTOMIZATION — Edit this single config object to rebrand!
+ * Replace demo brand name, WhatsApp number, email, address & hours.
+ * ===================================================================== */
+const SITE_CONFIG = {
+  brandName: 'DapLaundry',
+  whatsappDigits: '15550192026', // Country code + number, digits only (no + or spaces)
+  whatsappDisplay: '+1 (555) 019-2026',
+  email: 'hello@daplaundry.example',
+  address: '42 Harbor Lane, Suite B',
+  openingHours: 'Mon–Sun, 07:00–21:00',
+  currencySymbol: '$',
+  defaultTheme: 'navy', // 'navy' | 'ocean' | 'blossom' | 'sand' | 'dark'
+};
+
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  // Apply SITE_CONFIG to DOM
+  $$('[data-brand="name"]').forEach((el) => { el.textContent = SITE_CONFIG.brandName; });
+  const addrEl = $('[data-brand="address"]');
+  if (addrEl) addrEl.innerHTML = `${SITE_CONFIG.address}<br/>Open ${SITE_CONFIG.openingHours}`;
+  const contactEl = $('[data-brand="contact"]');
+  if (contactEl) contactEl.innerHTML = `${SITE_CONFIG.whatsappDisplay}<br/>${SITE_CONFIG.email}`;
 
   /* Theme picker */
   const themeWrap = $('[data-theme-pick]');
@@ -1502,26 +1525,24 @@ img[src^="images/icons/"]{opacity:0;visibility:hidden}
   $('#orderForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const toast = $('#orderToast');
-    const code = 'DL-2026-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const phoneDigits = ($('#custPhone').value.replace(/\D/g, '').slice(-4)) || '4821';
     const name = $('#custName').value.trim() || 'Guest';
-    toast.innerHTML = `<span>Request received for <b>${name}</b>! Demo Code: <b>${code}</b> (${phoneDigits}).</span><button type="button" id="trackNewBtn">Track this order →</button>`;
+    const phone = $('#custPhone').value.trim() || '-';
+    const addr = $('#custAddr').value.trim() || 'Walk-in / not specified';
+    const unitText = chosenSvc.unit === 'kg' ? 'kg' : (qty === 1 ? 'item' : 'items');
+    const estTotal = `${SITE_CONFIG.currencySymbol}${(chosenSvc.price * qty).toFixed(2)}`;
+    const waText = [
+      `Hi ${SITE_CONFIG.brandName}! I would like to schedule a laundry pickup:`,
+      `• Service: ${chosenSvc.name}`,
+      `• Est. Qty: ${qty} ${unitText}`,
+      `• Est. Total: ${estTotal} (final weight confirmed after pickup)`,
+      `• Pickup Slot: ${chosenDay}, ${chosenTime}`,
+      `• Name: ${name}`,
+      `• Phone: ${phone}`,
+      `• Address: ${addr}`,
+    ].join('\n');
+    const waUrl = `https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(waText)}`;
+    toast.innerHTML = `<span>Order draft ready for <b>${name}</b> (${estTotal}). No data is stored on a server — send via WhatsApp to confirm.</span><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;border-radius:99px;background:var(--ink);color:var(--on-ink);font-size:12.5px;font-weight:700;text-decoration:none">Open WhatsApp →</a>`;
     toast.classList.add('is-on');
-    $('#trackNewBtn')?.addEventListener('click', () => {
-      $('#trackCode').value = code;
-      $('#trackPhone').value = phoneDigits;
-      renderTrack({
-        code,
-        last4: phoneDigits,
-        customerInitial: name[0].toUpperCase() + '***',
-        service: `${chosenSvc.name} (${qty} ${chosenSvc.unit})`,
-        status: 'Received',
-        step: 1,
-        payment: 'Pending',
-        total: `$${(chosenSvc.price * qty).toFixed(2)}`,
-        eta: `${chosenDay}, ${chosenTime}`
-      });
-    });
   });
 
   /* Privacy-safe demo order tracking */
