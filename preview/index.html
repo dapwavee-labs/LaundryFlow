@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DapLaundry — Fresh clothes, less hassle</title>
 <meta name="description" content="Modern neighborhood laundry studio: wash & fold, wash & iron, express care, dry cleaning, bedding and pickup & delivery, with clear prices and live order tracking." />
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('dl-theme')}catch(e){}d.dataset.theme=t||'navy';})();</script>
+<script>(function(){if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);var d=document.documentElement,t=null;try{t=localStorage.getItem('dl-theme')}catch(e){}d.dataset.theme=t||'navy';})();</script>
 <script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap||!window.ScrollTrigger)d.classList.remove('motion')},3500)}})();</script>
 <link rel="icon" type="image/png" href="images/icons/washer.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
 [data-theme="sand"]{--bg:#f6f1ea;--paper:#fffdf9;--ink:#2a2018;--card-ink:#2a2018;--teal:#5a3d2b;--on-teal:#f7efe6;--mint:#ead9c4;--mint-2:#f3e9dc;--sky:#dde6e0;--butter:#f2dfae;--blush:#efd2c2;--coral:#c8643f;--hi:#f0cfa6;--star:#f2d58f;--accent-ink:#8a5532}
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -48,6 +48,7 @@ main>section{position:relative;overflow-x:clip}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 .k-ic{display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+img[src^="images/icons/"]{opacity:0;visibility:hidden}
 
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
 .eyebrow::before{content:'';flex:none;width:13px;height:13px;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1c1.2 11.6 7.4 17.8 19 19-11.6 1.2-17.8 7.4-19 19-1.2-11.6-7.4-17.8-19-19C12.6 18.8 18.8 12.6 20 1Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1c1.2 11.6 7.4 17.8 19 19-11.6 1.2-17.8 7.4-19 19-1.2-11.6-7.4-17.8-19-19C12.6 18.8 18.8 12.6 20 1Z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -115,9 +116,10 @@ main>section{position:relative;overflow-x:clip}
   .hdr .btn{display:none}
 }
 
-/* hero: arch window + 4 side photos + kawaii mascots */
-.hero{background:var(--paper)}
-.hero__stage{position:relative;padding:126px 0 var(--frame);--aw:clamp(220px,23vw,370px);--ah:min(38svh,420px);--gap:clamp(10px,1.2vw,18px)}
+/* hero: arch window + 4 side photos + kawaii mascots (with 3D cursor parallax) */
+.hero{background:var(--paper);overflow:visible!important}
+.hero__stage{position:relative;padding:126px 0 var(--frame);perspective:1200px;--aw:clamp(220px,23vw,370px);--ah:min(38svh,420px);--gap:clamp(10px,1.2vw,18px)}
+.hero__deck,.hero__top,.hero__fx{transform-style:preserve-3d;will-change:transform}
 .hero__top{position:relative;z-index:2;display:grid;justify-items:center;gap:18px;text-align:center;pointer-events:none}
 .hero__top>*{pointer-events:auto}
 .hero__title{font-size:clamp(44px,min(7vw,10svh),110px);line-height:.96;max-width:11em}
@@ -212,27 +214,30 @@ main>section{position:relative;overflow-x:clip}
 .sign b{display:block;font-size:15.5px}
 .sign span{font-size:14px;color:var(--muted)}
 
-/* services: pinned horizontal ticket cards */
-.treat{margin-inline:var(--frame);border-radius:var(--r);background:var(--teal);color:var(--on-teal)}
-.treat__pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,3.6vw,48px);padding:clamp(64px,9svh,110px) 0 clamp(36px,5svh,58px)}
+/* services: vertical-scroll -> horizontal-slide with exact stop at last card (06 + CTA) */
+.treat{position:relative;margin-inline:var(--frame);border-radius:var(--r);background:var(--teal);color:var(--on-teal);overflow:visible!important}
+.treat__pin{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3vw,38px);padding:clamp(88px,11svh,114px) 0 clamp(32px,4.5svh,52px);border-radius:var(--r);background:var(--teal);overflow:clip}
+@media (min-width:900px){.treat__pin{position:sticky;top:0;height:100svh}}
+.treat__clip{position:relative;width:100%;overflow-x:auto;overflow-y:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.treat__clip::-webkit-scrollbar{display:none}
+@media (min-width:900px){.treat__clip{overflow:clip!important}}
 .treat .eyebrow,.treat .h2 em{color:var(--hi)}
 .treat .lead{color:var(--teal-muted)}
+.treat__controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%}
 .treat__meta{display:flex;align-items:center;gap:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .treat__meta span:last-child{color:var(--teal-muted)}
 .treat__bar{width:150px;height:3px;border-radius:3px;background:var(--teal-line);overflow:hidden}
-.treat__bar i{display:block;height:100%;background:var(--hi);transform-origin:0 50%;transform:scaleX(0)}
-.treat__track{display:flex;gap:clamp(12px,1.5vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--pad) 26px;scrollbar-width:none}
-.treat__track::-webkit-scrollbar{display:none}
-@media (min-width:900px){.motion .treat__track{overflow:visible;width:max-content;scroll-snap-type:none}}
-.tcard{--cut:55%;--nr:15px;position:relative;flex:0 0 clamp(276px,26vw,376px);height:clamp(460px,62svh,570px);scroll-snap-align:center;display:flex;flex-direction:column;padding:11px;border-radius:26px;background:var(--tone,var(--mint));color:var(--card-ink);-webkit-mask:radial-gradient(circle var(--nr) at 0 var(--cut),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--nr) at 100% var(--cut),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--nr) at 0 var(--cut),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--nr) at 100% var(--cut),#0000 97%,#000) right/51% 100% no-repeat}
-.tcard::after{content:'';position:absolute;left:calc(var(--nr) + 12px);right:calc(var(--nr) + 12px);top:var(--cut);border-top:2px dashed color-mix(in oklab,var(--card-ink) 24%,transparent)}
+.treat__bar i{display:block;height:100%;background:var(--hi);transform-origin:0 50%;transform:scaleX(0.16)}
+.treat__nav{display:none}
+.treat__track{position:relative;left:0;display:flex;flex-wrap:nowrap;width:max-content;gap:clamp(14px,1.5vw,22px);padding:10px var(--pad) 26px}
+.tcard{--cut:55%;--nr:15px;position:relative;flex:0 0 clamp(286px,24vw,356px);height:min(520px,56svh);scroll-snap-align:start;display:flex;flex-direction:column;padding:11px;border-radius:26px;background:var(--tone,var(--mint));color:var(--card-ink)}
+.tcard::before{content:'';position:absolute;left:calc(var(--nr) + 12px);right:calc(var(--nr) + 12px);top:var(--cut);z-index:2;border-top:2px dashed color-mix(in oklab,var(--card-ink) 24%,transparent);pointer-events:none}
+.tcard::after{content:'';position:absolute;left:calc(var(--nr)*-1);right:calc(var(--nr)*-1);top:calc(var(--cut) - var(--nr));z-index:2;height:calc(var(--nr)*2);background:radial-gradient(circle var(--nr) at var(--nr) 50%,var(--teal) 98%,transparent 100%) left/32px 100% no-repeat,radial-gradient(circle var(--nr) at calc(100% - var(--nr)) 50%,var(--teal) 98%,transparent 100%) right/32px 100% no-repeat;pointer-events:none}
 .tcard__media{position:relative;height:calc(var(--cut) - 28px);border-radius:18px;overflow:hidden;background:var(--mint)}
 .tcard__media img.photo{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--soft)}
 .tcard__no,.tcard__tag{position:absolute;top:10px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:750}
 .tcard__no{left:10px;background:#fff;color:#183153}
 .tcard__tag{right:10px;background:rgb(24 49 83/.72);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.tcard__sticker{position:absolute;right:12px;bottom:10px;width:54px;height:54px;padding:6px;border-radius:16px;background:rgb(255 255 255/.94);box-shadow:0 8px 20px -8px rgb(0 0 0/.28)}
-.tcard__sticker img{width:100%;height:100%;object-fit:contain}
 .tcard__body{flex:1;display:flex;flex-direction:column;gap:8px;padding:42px 8px 6px}
 .tcard__title{font-size:clamp(22px,1.85vw,28px)}
 .tcard__text{font-size:14.5px;line-height:1.5;color:color-mix(in oklab,var(--card-ink) 78%,var(--tone,var(--mint)))}
@@ -241,8 +246,8 @@ main>section{position:relative;overflow-x:clip}
 .tcard__price small{font-size:12.5px;font-weight:650;opacity:.72;margin-right:4px;letter-spacing:0}
 .tcard__go{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--on-ink);font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .35s,color .35s}
 @media (hover:hover){.tcard:hover .tcard__media img.photo{transform:scale(1.05)}.tcard:hover .tcard__go{background:var(--paper);color:var(--ink)}}
-.tcard--cta{--tone:transparent;justify-content:space-between;padding:clamp(24px,2.4vw,34px);color:var(--on-teal);box-shadow:inset 0 0 0 1.5px var(--teal-line);-webkit-mask:none;mask:none}
-.tcard--cta::after{display:none}
+.tcard--cta{--tone:transparent;justify-content:space-between;padding:clamp(24px,2.4vw,34px);color:var(--on-teal);box-shadow:inset 0 0 0 1.5px var(--teal-line)}
+.tcard--cta::before,.tcard--cta::after{display:none}
 .tcard--cta h3{font-size:clamp(28px,2.6vw,40px)}
 .tcard--cta h3 em{color:var(--hi)}
 .tcard--cta p{color:var(--teal-muted)}
@@ -253,8 +258,8 @@ main>section{position:relative;overflow-x:clip}
 .ba__copy{display:grid;gap:22px;justify-items:start}
 .compare{--pos:50%;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:var(--ink);touch-action:pan-y}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.compare__before{filter:sepia(.42) saturate(.75) brightness(.86) contrast(.92) blur(.4px)}
-.compare__after{clip-path:inset(0 0 0 var(--pos))}
+.compare__before{filter:sepia(.52) saturate(.72) brightness(.78) contrast(.9) blur(.6px)}
+.compare__after{clip-path:inset(0 0 0 var(--pos));filter:brightness(1.04) contrast(1.04) saturate(1.08)}
 .compare__line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .compare__knob{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:var(--photo-ink);box-shadow:0 12px 30px -10px rgb(0 0 0/.45)}
 .compare__knob svg{width:24px;height:24px}
@@ -483,11 +488,26 @@ main>section{position:relative;overflow-x:clip}
 .sos__ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--on-teal);color:var(--teal)}
 .sos__ic svg{width:13px;height:13px}
 
-/* order request + tracking split */
-.book__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px}
-.booker{display:grid;gap:20px;align-content:start;padding:clamp(22px,3vw,40px);border-radius:var(--r);background:var(--paper)}
-.booker__title{font-size:clamp(26px,2.4vw,38px)}
-.booker__lab{margin-bottom:8px;font-size:11.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* order request + tracking split (redesigned) */
+.book__in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.96fr);gap:14px;align-items:stretch}
+.booker{display:grid;gap:20px;align-content:start;padding:clamp(24px,3.2vw,42px);border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 22px 50px -36px rgb(19 35 33/.32)}
+.booker__head{display:grid;gap:8px}
+.booker__title{font-size:clamp(28px,2.7vw,42px)}
+.booker__sub{font-size:14.5px;color:var(--muted)}
+.booker__lab{margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.svc-opt{display:grid;gap:2px;padding:11px 13px;border-radius:15px;text-align:left;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .28s var(--ease),box-shadow .28s var(--ease),color .28s}
+.svc-opt b{font-size:13.5px;font-weight:750;line-height:1.2}
+.svc-opt span{font-size:12px;color:var(--muted);font-weight:600}
+.svc-opt[aria-pressed="true"]{background:var(--mint);color:var(--card-ink);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.svc-opt[aria-pressed="true"] span{color:color-mix(in oklab,var(--card-ink) 74%,var(--mint))}
+.svc-opt:hover{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 16px;border-radius:15px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.qty-row>span{font-size:13.5px;font-weight:700}
+.qty-ctrl{display:flex;align-items:center;gap:10px}
+.qty-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-size:18px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,color .2s}
+.qty-btn:hover{background:var(--ink);color:var(--on-ink)}
+.qty-val{min-width:52px;text-align:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
 .field{display:grid;gap:6px}
 .field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;outline:none;transition:border-color .2s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal)}
@@ -500,25 +520,32 @@ main>section{position:relative;overflow-x:clip}
 .book__day[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none}
 .book__day[aria-pressed="true"] span{color:color-mix(in oklab,var(--on-ink) 70%,transparent)}
 .book__times{display:flex;flex-wrap:wrap;gap:6px}
-.book__time{height:38px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13.5px;font-weight:650}
-.book__time[aria-pressed="true"]{background:var(--mint);color:#183153;box-shadow:inset 0 0 0 1.5px var(--teal)}
-.booker__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:2px dashed var(--line)}
-.book__sum{font-size:16px;font-weight:750}
-.booker__foot small{display:block;font-size:12.5px;color:var(--muted)}
-.toast-msg{padding:12px 16px;border-radius:14px;background:var(--mint);color:#183153;font-size:13.5px;font-weight:650;display:none}
-.toast-msg.is-on{display:block}
+.book__time{height:38px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13.5px;font-weight:650;transition:background .25s,color .25s}
+.book__time[aria-pressed="true"]{background:var(--mint);color:var(--card-ink);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.estimate-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:18px;background:var(--mint-2);border:1.5px dashed color-mix(in oklab,var(--teal) 35%,transparent)}
+.estimate-meta{display:grid;gap:3px}
+.estimate-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.book__sum{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.free-pill{padding:3px 9px;border-radius:99px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;display:none}
+.free-pill.is-on{display:inline-flex}
+.estimate-meta small{font-size:12.5px;color:var(--muted)}
+.toast-msg{padding:14px 16px;border-radius:16px;background:var(--mint);color:var(--card-ink);font-size:13.5px;font-weight:650;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast-msg.is-on{display:flex}
+.toast-msg button{padding:7px 13px;border-radius:99px;background:var(--ink);color:var(--on-ink);font-size:12.5px;font-weight:700}
 
-/* tracker panel */
-.tracker-card{position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(22px,3vw,40px);border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden}
+/* tracker panel (Mintbloom visitcard-inspired studio backdrop + translucent shade) */
+.tracker-card{position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(24px,3.2vw,42px);border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.tracker-card__bg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;filter:saturate(.9) brightness(.86)}
+.tracker-card::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,color-mix(in oklab,var(--teal) 76%,rgb(16 28 44/.5)) 0%,color-mix(in oklab,var(--ink) 88%,rgb(8 16 26/.7)) 55%,color-mix(in oklab,var(--ink) 96%,transparent) 100%)}
 .tracker-card .eyebrow{color:var(--hi)}
 .tracker-card h2{font-size:clamp(28px,2.8vw,42px)}
-.tracker-card p.sub{color:rgb(255 255 255/.76);font-size:15px}
+.tracker-card p.sub{color:rgb(255 255 255/.82);font-size:15px}
 .tracker-form{display:grid;gap:10px}
-.tracker-form input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.08);color:#fff;font:inherit;font-size:14.5px}
-.tracker-form input::placeholder{color:rgb(255 255 255/.52)}
-.tracker-demo{font-size:12.5px;color:rgb(255 255 255/.66)}
+.tracker-form input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgb(255 255 255/.26);background:rgb(15 28 44/.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:14.5px}
+.tracker-form input::placeholder{color:rgb(255 255 255/.58)}
+.tracker-demo{font-size:12.5px;color:rgb(255 255 255/.76)}
 .tracker-demo button{color:var(--hi);font-weight:700;text-decoration:underline;cursor:pointer}
-.tracker-result{padding:18px;border-radius:20px;background:rgb(255 255 255/.09);border:1px solid rgb(255 255 255/.14);display:grid;gap:14px}
+.tracker-result{padding:18px;border-radius:20px;background:rgb(15 28 44/.56);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgb(255 255 255/.2);display:grid;gap:14px}
 .tr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .tr-code{font-weight:800;font-size:17px;letter-spacing:-.02em}
 .tr-badge{padding:5px 11px;border-radius:99px;background:var(--mint);color:#183153;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
@@ -536,9 +563,10 @@ main>section{position:relative;overflow-x:clip}
 /* footer */
 .foot{margin:0 var(--frame) var(--frame);padding:clamp(68px,8vw,120px) 0 26px;border-radius:var(--r);background:var(--teal);color:var(--on-teal);overflow:hidden}
 .foot .wrap{position:relative}
-.foot__big{font-size:clamp(48px,8.6vw,138px);line-height:.92;letter-spacing:-.06em;max-width:9em}
+.foot__top{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,72px)}
+.foot__big{font-size:clamp(46px,7.8vw,126px);line-height:.94;letter-spacing:-.055em;max-width:8.5em;flex:1 1 auto}
 .foot__big em{color:var(--hi)}
-.foot__mascot{position:absolute;right:clamp(0px,3vw,56px);top:0;width:clamp(110px,15vw,210px);cursor:pointer}
+.foot__mascot{position:relative;flex:0 0 clamp(140px,18vw,220px);width:clamp(140px,18vw,220px);cursor:pointer;margin:0}
 .foot__mascot img{width:100%;filter:drop-shadow(0 18px 28px rgb(0 0 0/.22))}
 .foot__row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px clamp(36px,7vw,120px);align-items:end;margin-top:clamp(44px,6vw,84px)}
 .spin{position:relative;display:grid;place-items:center;width:136px;height:136px}
@@ -557,8 +585,14 @@ main>section{position:relative;overflow-x:clip}
 .foot__base p{display:flex;gap:18px}
 @media (max-width:760px){.foot__row{grid-template-columns:minmax(0,1fr)}.foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot__mascot{display:none}}
 
-/* sparkles burst */
+/* sparkles burst + ambient after sparkles inside compare slider */
 .burst{position:fixed;z-index:80;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none;color:var(--coral)}
+.compare .burst{position:absolute;color:#fff;filter:drop-shadow(0 2px 6px rgb(0 0 0/.28))}
+.compare__sparkles{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos));pointer-events:none}
+.compare__sp{position:absolute;width:22px;height:22px;color:#fff;filter:drop-shadow(0 2px 8px rgb(255 255 255/.65));animation:twinkle 2.4s ease-in-out infinite}
+.compare__sp--1{right:14%;top:18%;width:24px;height:24px}
+.compare__sp--2{right:26%;top:54%;width:16px;height:16px;color:#ffd55e;animation-delay:.7s}
+.compare__sp--3{right:12%;bottom:24%;width:18px;height:18px;color:#d6f5ff;animation-delay:1.3s}
 
 /* Interactive blinking kawaii SVG mascots */
 .k-svg{display:inline-grid;place-items:center;flex:none;vertical-align:middle;line-height:0;transition:transform .38s var(--soft)}
@@ -684,16 +718,16 @@ main>section{position:relative;overflow-x:clip}
   <section class="hero" data-hero>
     <div class="hero__stage">
       <div class="hero__fx" aria-hidden="true">
-        <div class="fx-item fx-rings"></div>
-        <div class="fx-item fx-mascot" data-mascot title="Tap for sparkles!">
+        <div class="fx-item fx-rings" data-depth="-0.025"></div>
+        <div class="fx-item fx-mascot" data-mascot data-depth="0.048" title="Tap for sparkles!">
           <div class="fx-mascot__in"><img src="images/icons/washer.png" alt="" class="k-ic" /></div>
         </div>
-        <div class="fx-item fx-bottle">
+        <div class="fx-item fx-bottle" data-depth="0.04">
           <div class="fx-bottle__in"><img src="images/icons/detergent.png" alt="" class="k-ic" /></div>
         </div>
-        <div class="fx-item fx-ticket"><div class="fx-ticket__in"><span>Free pickup</span><b>Orders over 5 kg</b></div></div>
-        <div class="fx-item fx-spark fx-spark--1"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
-        <div class="fx-item fx-spark fx-spark--2"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
+        <div class="fx-item fx-ticket" data-depth="0.055"><div class="fx-ticket__in"><span>Free pickup</span><b>Orders over 5 kg</b></div></div>
+        <div class="fx-item fx-spark fx-spark--1" data-depth="0.068"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
+        <div class="fx-item fx-spark fx-spark--2" data-depth="-0.05"><svg viewBox="0 0 40 40"><use href="#i-spark"/></svg></div>
       </div>
 
       <div class="wrap hero__top">
@@ -708,12 +742,12 @@ main>section{position:relative;overflow-x:clip}
       </div>
 
       <div class="hero__deck">
-        <figure class="side side--l2"><div class="side__in"><img src="images/service-pickup.jpg" alt="Canvas laundry bag ready for pickup" /></div></figure>
-        <figure class="side side--l1"><div class="side__in"><img src="images/service-ironing.jpg" alt="Crisp steam-ironed shirts" /><span class="side__tag">Steam Ironed</span></div></figure>
-        <figure class="side side--r1"><div class="side__in"><img src="images/service-wash-fold.jpg" alt="Freshly folded cotton clothes" /><span class="side__tag">Wash &amp; Fold</span></div></figure>
-        <figure class="side side--r2"><div class="side__in"><img src="images/studio-team.jpg" alt="Friendly laundry specialist folding towels" /></div></figure>
+        <figure class="side side--l2" data-chip="-1.15" data-depth="0.018"><div class="side__in"><img src="images/service-pickup.jpg" alt="Canvas laundry bag ready for pickup" /></div></figure>
+        <figure class="side side--l1" data-chip="-0.65" data-depth="0.028"><div class="side__in"><img src="images/service-ironing.jpg" alt="Crisp steam-ironed shirts" /><span class="side__tag">Steam Ironed</span></div></figure>
+        <figure class="side side--r1" data-chip="0.65" data-depth="0.03"><div class="side__in"><img src="images/service-wash-fold.jpg" alt="Freshly folded cotton clothes" /><span class="side__tag">Wash &amp; Fold</span></div></figure>
+        <figure class="side side--r2" data-chip="1.15" data-depth="0.018"><div class="side__in"><img src="images/studio-team.jpg" alt="Friendly laundry specialist folding towels" /></div></figure>
 
-        <div class="chip chip--a"><div class="chip__in">
+        <div class="chip chip--a" data-chip="-0.85" data-depth="0.042"><div class="chip__in">
           <span class="chip__score">4.9</span>
           <span class="chip__meta">
             <span class="chip__stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
@@ -721,7 +755,7 @@ main>section{position:relative;overflow-x:clip}
           </span>
         </div></div>
 
-        <div class="chip chip--c"><div class="chip__in">
+        <div class="chip chip--c" data-chip="0.85" data-depth="0.044"><div class="chip__in">
           <span class="chip__cal"><img src="images/icons/pickup-van.png" alt="" /></span>
           <span class="chip__meta"><span class="chip__k">Pickup Today</span><b>Mon–Sun · 07:00–21:00</b></span>
         </div></div>
@@ -776,37 +810,44 @@ main>section{position:relative;overflow-x:clip}
         </div>
         <div class="shead__side">
           <p class="lead">From everyday cotton baskets to crisp office shirts and bulky comforters — choose what fits your week.</p>
-          <div class="treat__meta"><span data-treat-now>01</span><div class="treat__bar"><i data-treat-bar></i></div><span>06</span></div>
+          <div class="treat__controls">
+            <div class="treat__meta"><span data-treat-now>01</span><div class="treat__bar"><i data-treat-bar></i></div><span>06</span></div>
+            <div class="treat__nav" aria-label="Services slider controls">
+              <button type="button" class="treat__btn" id="treatPrev" aria-label="Previous service" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+              <button type="button" class="treat__btn" id="treatNext" aria-label="Next service"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="treat__track" data-treat-track>
+      <div class="treat__clip">
+        <div class="treat__track" data-treat-track>
         <article class="tcard" style="--tone:var(--mint)">
-          <figure class="tcard__media"><img class="photo" src="images/service-wash-fold.jpg" alt="Wash and fold" /><span class="tcard__no">01</span><span class="tcard__tag">24 hours</span><span class="tcard__sticker"><img src="images/icons/washer.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-wash-fold.jpg" alt="Wash and fold" /><span class="tcard__no">01</span><span class="tcard__tag">24 hours</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Wash &amp; Fold</h3><p class="tcard__text">Sorted by color, washed in a dedicated drum, tumble-dried softly and folded neatly.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>$2.50<small>/kg</small></p><a class="tcard__go" href="#order-tracking">Order now</a></div></div>
         </article>
         <article class="tcard" style="--tone:var(--butter)">
-          <figure class="tcard__media"><img class="photo" src="images/service-ironing.jpg" alt="Wash and iron" /><span class="tcard__no">02</span><span class="tcard__tag">24 hours</span><span class="tcard__sticker"><img src="images/icons/iron.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-ironing.jpg" alt="Wash and iron" /><span class="tcard__no">02</span><span class="tcard__tag">24 hours</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Wash &amp; Iron</h3><p class="tcard__text">Deep clean plus gentle steam pressing so everyday outfits and shirts look razor-sharp.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>$3.40<small>/kg</small></p><a class="tcard__go" href="#order-tracking">Order now</a></div></div>
         </article>
         <article class="tcard" style="--tone:var(--sky)">
-          <figure class="tcard__media"><img class="photo" src="images/service-pickup.jpg" alt="Express laundry" /><span class="tcard__no">03</span><span class="tcard__tag">6 hours</span><span class="tcard__sticker"><img src="images/icons/dryer.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-pickup.jpg" alt="Express laundry" /><span class="tcard__no">03</span><span class="tcard__tag">6 hours</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Express Laundry</h3><p class="tcard__text">Priority wash, dry and press completed in 6 hours for last-minute travel or events.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>$5.20<small>/kg</small></p><a class="tcard__go" href="#order-tracking">Order now</a></div></div>
         </article>
         <article class="tcard" style="--tone:var(--blush)">
-          <figure class="tcard__media"><img class="photo" src="images/service-ironing.jpg" alt="Dry cleaning" /><span class="tcard__no">04</span><span class="tcard__tag">48 hours</span><span class="tcard__sticker"><img src="images/icons/hanger-shirt.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-ironing.jpg" alt="Dry cleaning" /><span class="tcard__no">04</span><span class="tcard__tag">48 hours</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Dry Cleaning</h3><p class="tcard__text">Solvent-gentle garment care for blazers, wool coats, silk blouses and formal wear.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>$7.00<small>/item</small></p><a class="tcard__go" href="#order-tracking">Order now</a></div></div>
         </article>
         <article class="tcard" style="--tone:var(--mint-2)">
-          <figure class="tcard__media"><img class="photo" src="images/service-bedding.jpg" alt="Bedding and linen" /><span class="tcard__no">05</span><span class="tcard__tag">48 hours</span><span class="tcard__sticker"><img src="images/icons/towels.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-bedding.jpg" alt="Bedding and linen" /><span class="tcard__no">05</span><span class="tcard__tag">48 hours</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Bedding &amp; Linen</h3><p class="tcard__text">Oversized drums for duvets, bed sheets, curtains and plush hotel-grade towels.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>$9.50<small>/item</small></p><a class="tcard__go" href="#order-tracking">Order now</a></div></div>
         </article>
         <article class="tcard" style="--tone:var(--mint)">
-          <figure class="tcard__media"><img class="photo" src="images/service-pickup.jpg" alt="Pickup and delivery" /><span class="tcard__no">06</span><span class="tcard__tag">Doorstep</span><span class="tcard__sticker"><img src="images/icons/pickup-van.png" alt="" /></span></figure>
+          <figure class="tcard__media"><img class="photo" src="images/service-pickup.jpg" alt="Pickup and delivery" /><span class="tcard__no">06</span><span class="tcard__tag">Doorstep</span></figure>
           <div class="tcard__body"><h3 class="tcard__title">Pickup &amp; Delivery</h3><p class="tcard__text">Schedule a courier right to your door. Free delivery on orders over 5 kg within 5 km.</p>
             <div class="tcard__foot"><p class="tcard__price"><small>from</small>Free<small>/5kg+</small></p><a class="tcard__go" href="#order-tracking">Book slot</a></div></div>
         </article>
@@ -815,6 +856,7 @@ main>section{position:relative;overflow-x:clip}
           <p>Drop a quick note in your order request. Our team checks every fabric care label before washing and confirms your price first.</p>
           <a class="btn btn--plain" href="#order-tracking">Request a pickup</a>
         </article>
+        </div>
       </div>
     </div>
   </section>
@@ -837,6 +879,11 @@ main>section{position:relative;overflow-x:clip}
       <div class="compare" data-compare>
         <img class="compare__before" src="images/fabric-fresh.jpg" alt="Shirt before steam ironing" />
         <img class="compare__after" src="images/fabric-fresh.jpg" alt="Shirt freshly steam pressed" />
+        <div class="compare__sparkles" aria-hidden="true">
+          <svg class="compare__sp compare__sp--1" viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+          <svg class="compare__sp compare__sp--2" viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+          <svg class="compare__sp compare__sp--3" viewBox="0 0 40 40"><use href="#i-spark"/></svg>
+        </div>
         <span class="compare__line" aria-hidden="true"><span class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
         <span class="compare__lab compare__lab--b">Before</span>
         <span class="compare__lab compare__lab--a">After</span>
@@ -956,21 +1003,21 @@ main>section{position:relative;overflow-x:clip}
         </div></div></li>
         <li class="badge badge--b" style="--tone:var(--sky);--lan:#183153"><div class="badge__body"><div class="badge__card">
           <div class="badge__band"><span class="badge__org"><img src="images/icons/iron.png" alt="" />DapLaundry</span><span class="badge__kind">Pressing</span></div>
-          <figure class="badge__photo badge__icon-wrap"><img src="images/icons/ironing-board.png" alt="Steam pressing specialist" /></figure>
+          <figure class="badge__photo"><img src="images/team-raka.jpg" alt="Raka Wijaya, Lead Steam & Garment Press" /></figure>
           <h3 class="badge__name">Raka Wijaya</h3><p class="badge__role">Lead Steam &amp; Garment Press</p>
           <ul class="badge__langs"><li>Shirts</li><li>Suits</li></ul>
           <div class="badge__foot"><span>ID DL-004</span><span>★ 4.9</span></div>
         </div></div></li>
         <li class="badge badge--c" style="--tone:var(--butter);--lan:#8a6a1d"><div class="badge__body"><div class="badge__card">
           <div class="badge__band"><span class="badge__org"><img src="images/icons/spray.png" alt="" />DapLaundry</span><span class="badge__kind">Stain Care</span></div>
-          <figure class="badge__photo badge__icon-wrap"><img src="images/icons/spray.png" alt="Stain care specialist" /></figure>
+          <figure class="badge__photo"><img src="images/team-sari.jpg" alt="Sari Kusuma, Stain & Delicate Specialist" /></figure>
           <h3 class="badge__name">Sari Kusuma</h3><p class="badge__role">Stain &amp; Delicate Specialist</p>
           <ul class="badge__langs"><li>Silk</li><li>Linen</li></ul>
           <div class="badge__foot"><span>ID DL-008</span><span>★ 4.9</span></div>
         </div></div></li>
         <li class="badge badge--d" style="--tone:var(--blush);--lan:#a4584a"><div class="badge__body"><div class="badge__card">
           <div class="badge__band"><span class="badge__org"><img src="images/icons/pickup-van.png" alt="" />DapLaundry</span><span class="badge__kind">Courier</span></div>
-          <figure class="badge__photo badge__icon-wrap"><img src="images/icons/pickup-van.png" alt="Pickup and delivery courier" /></figure>
+          <figure class="badge__photo"><img src="images/team-bima.jpg" alt="Bima Saputra, Pickup & Delivery Coordinator" /></figure>
           <h3 class="badge__name">Bima Saputra</h3><p class="badge__role">Pickup &amp; Delivery Coordinator</p>
           <ul class="badge__langs"><li>Same-Day</li><li>Routes</li></ul>
           <div class="badge__foot"><span>ID DL-011</span><span>★ 5.0</span></div>
@@ -1117,30 +1164,35 @@ main>section{position:relative;overflow-x:clip}
   <section id="order-tracking" class="sec" style="padding-top:0">
     <div class="wrap book__in">
       <form class="booker" id="orderForm">
-        <h2 class="booker__title">Request a laundry pickup</h2>
-        <div class="field-row">
-          <label class="field"><span class="booker__lab">Your name</span><input type="text" id="custName" required placeholder="e.g. Rina Pratama" /></label>
-          <label class="field"><span class="booker__lab">WhatsApp number</span><input type="tel" id="custPhone" required placeholder="e.g. 0812-3456-4821" /></label>
-        </div>
-        <div class="field-row">
-          <label class="field"><span class="booker__lab">Service</span>
-            <select id="servicePick">
-              <option value="Wash & Fold" data-price="2.5">Wash &amp; Fold ($2.50/kg)</option>
-              <option value="Wash & Iron" data-price="3.4" selected>Wash &amp; Iron ($3.40/kg)</option>
-              <option value="Express Laundry" data-price="5.2">Express Laundry ($5.20/kg)</option>
-              <option value="Dry Cleaning" data-price="7.0">Dry Cleaning ($7.00/item)</option>
-              <option value="Bedding & Linen" data-price="9.5">Bedding &amp; Linen ($9.50/item)</option>
-            </select>
-          </label>
-          <label class="field"><span class="booker__lab">Est. weight (kg) / items</span><input type="number" id="estWeight" min="1" max="50" value="4" /></label>
+        <div class="booker__head">
+          <p class="eyebrow">Order Pickup</p>
+          <h2 class="booker__title">Schedule your laundry pickup</h2>
+          <p class="booker__sub">Pick your care plan, choose a doorstep slot, and get an instant estimate. Final weight is confirmed before washing.</p>
         </div>
         <div>
-          <p class="booker__lab">Pickup Day</p>
+          <p class="booker__lab">1. Select Service</p>
+          <div class="svc-grid" id="svcGrid">
+            <button type="button" class="svc-opt" data-svc="Wash & Fold" data-price="2.5" data-unit="kg" aria-pressed="false"><b>Wash &amp; Fold</b><span>$2.50 / kg · 24h</span></button>
+            <button type="button" class="svc-opt" data-svc="Wash & Iron" data-price="3.4" data-unit="kg" aria-pressed="true"><b>Wash &amp; Iron</b><span>$3.40 / kg · 24h</span></button>
+            <button type="button" class="svc-opt" data-svc="Express Laundry" data-price="5.2" data-unit="kg" aria-pressed="false"><b>Express Laundry</b><span>$5.20 / kg · 6h</span></button>
+            <button type="button" class="svc-opt" data-svc="Dry Cleaning" data-price="7.0" data-unit="item" aria-pressed="false"><b>Dry Cleaning</b><span>$7.00 / item · 48h</span></button>
+            <button type="button" class="svc-opt" data-svc="Bedding & Linen" data-price="9.5" data-unit="item" aria-pressed="false"><b>Bedding &amp; Linen</b><span>$9.50 / item · 48h</span></button>
+          </div>
+          <input type="hidden" id="servicePick" value="Wash & Iron" />
+        </div>
+        <div class="qty-row">
+          <span id="qtyLabel">Estimated weight (kg)</span>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease">−</button>
+            <span class="qty-val" id="qtyVal">4 kg</span>
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase">+</button>
+          </div>
+          <input type="hidden" id="estWeight" value="4" />
+        </div>
+        <div>
+          <p class="booker__lab">2. Pickup Day &amp; Time</p>
           <div class="book__days" id="dayPicker"></div>
-        </div>
-        <div>
-          <p class="booker__lab">Pickup Time</p>
-          <div class="book__times" id="timePicker">
+          <div class="book__times" id="timePicker" style="margin-top:8px">
             <button type="button" class="book__time" aria-pressed="true">09:00</button>
             <button type="button" class="book__time" aria-pressed="false">11:00</button>
             <button type="button" class="book__time" aria-pressed="false">13:30</button>
@@ -1148,15 +1200,23 @@ main>section{position:relative;overflow-x:clip}
             <button type="button" class="book__time" aria-pressed="false">18:30</button>
           </div>
         </div>
+        <div class="field-row">
+          <label class="field"><span class="booker__lab">3. Your name</span><input type="text" id="custName" required placeholder="e.g. Rina Pratama" /></label>
+          <label class="field"><span class="booker__lab">WhatsApp number</span><input type="tel" id="custPhone" required placeholder="e.g. 0812-3456-4821" /></label>
+        </div>
         <label class="field"><span class="booker__lab">Pickup address (optional for walk-in)</span><input type="text" id="custAddr" placeholder="Street, apartment number, landmark" /></label>
-        <div class="booker__foot">
-          <div><p class="book__sum" id="orderSummary">Est. $13.60 · 4 kg</p><small>Final weight confirmed after weighing.</small></div>
-          <button class="btn" type="submit">Send Request<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></button>
+        <div class="estimate-box">
+          <div class="estimate-meta">
+            <div class="estimate-top"><p class="book__sum" id="orderSummary">$13.60</p><span class="free-pill" id="freePill">Free pickup</span></div>
+            <small id="orderSub">Wash &amp; Iron · 4 kg · Today 09:00</small>
+          </div>
+          <button class="btn" type="submit">Confirm Request<span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></button>
         </div>
         <div class="toast-msg" id="orderToast"></div>
       </form>
 
       <div class="tracker-card" id="contact">
+        <img class="tracker-card__bg" src="images/studio-team.jpg" alt="" aria-hidden="true" />
         <p class="eyebrow">Track Order</p>
         <h2>Check your laundry <em>progress</em></h2>
         <p class="sub">Enter your order code and the last 4 digits of your phone number. Personal details stay private.</p>
@@ -1178,8 +1238,10 @@ main>section{position:relative;overflow-x:clip}
 
 <footer class="foot">
   <div class="wrap">
-    <div class="fx-mascot foot__mascot" data-mascot aria-hidden="true"><img src="images/icons/clothesline.png" alt="" class="k-ic" /></div>
-    <h2 class="foot__big">Ready when your <em>basket</em> is.</h2>
+    <div class="foot__top">
+      <h2 class="foot__big">Ready when your <em>basket</em> is.</h2>
+      <div class="foot__mascot" data-mascot aria-hidden="true"><img src="images/icons/clothesline.png" alt="" class="k-ic" /></div>
+    </div>
     <div class="foot__row">
       <a class="spin" href="#order-tracking" aria-label="Order laundry">
         <svg class="spin__ring" viewBox="0 0 136 136" aria-hidden="true"><path id="spin-path" d="M68 12a56 56 0 1 1 0 112a56 56 0 1 1 0-112" fill="none"/><text><textPath href="#spin-path" textLength="345" lengthAdjust="spacing">Wash · Fold · Press · Repeat · Fresh · Ready ·</textPath></text></svg>
@@ -1285,26 +1347,60 @@ main>section{position:relative;overflow-x:clip}
     });
   });
 
-  /* Before/After compare slider */
+  /* Before/After compare slider + auto-demo sweep + animated sparkles on "After" side (Mintbloom-faithful) */
   $$('[data-compare]').forEach((box) => {
     const input = $('input', box);
     const barItems = $$('.shade__bar li');
-    const update = () => {
-      const v = +input.value;
-      box.style.setProperty('--pos', v + '%');
-      const idx = Math.round(((100 - v) / 100) * (barItems.length - 1));
+    let lastSpark = 86;
+    const setPos = (v, allowSpark = true) => {
+      const clamped = Math.max(0, Math.min(100, v));
+      input.value = String(Math.round(clamped));
+      box.style.setProperty('--pos', clamped + '%');
+      const idx = Math.round(((100 - clamped) / 100) * (barItems.length - 1));
       barItems.forEach((li, i) => li.style.setProperty('--lift', i === idx ? '1' : '0'));
+      if (allowSpark) {
+        if (clamped > lastSpark) lastSpark = clamped;
+        else if (lastSpark - clamped > 7) {
+          lastSpark = clamped;
+          burst(box.clientWidth * clamped / 100, box.clientHeight * (0.28 + Math.random() * 0.44), 4, box);
+        }
+      }
     };
-    input.addEventListener('input', update);
-    update();
+    let userTouched = false;
+    let demoTween = null;
+    input.addEventListener('pointerdown', () => { userTouched = true; demoTween?.kill(); });
+    input.addEventListener('input', () => { userTouched = true; setPos(+input.value, true); });
+    setPos(86, false);
+    const runSweep = () => {
+      if (userTouched || !window.gsap) { setPos(42, false); return; }
+      const obj = { v: 86 };
+      lastSpark = 86;
+      demoTween = gsap.to(obj, {
+        v: 38,
+        duration: 1.9,
+        delay: 0.35,
+        ease: 'power3.inOut',
+        onUpdate: () => !userTouched && setPos(obj.v, true)
+      });
+    };
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) {
+        obs.disconnect();
+        runSweep();
+      }
+    }, { threshold: 0.35 });
+    obs.observe(box);
   });
 
-  /* Dynamic pickup days */
+  /* Redesigned Order Request Form */
   const dayWrap = $('#dayPicker');
   const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const today = new Date();
   let chosenDay = '';
   let chosenTime = '09:00';
+  let chosenSvc = { name: 'Wash & Iron', price: 3.4, unit: 'kg' };
+  let qty = 4;
+
   for (let i = 0; i < 6; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
@@ -1329,26 +1425,103 @@ main>section{position:relative;overflow-x:clip}
     chosenTime = btn.textContent.trim();
     updateSummary();
   }));
+
   const servicePick = $('#servicePick');
   const estWeight = $('#estWeight');
+  const qtyVal = $('#qtyVal');
+  const qtyLabel = $('#qtyLabel');
   const summaryEl = $('#orderSummary');
+  const orderSub = $('#orderSub');
+  const freePill = $('#freePill');
+
+  const selectServiceByName = (name) => {
+    const btn = $$('#svcGrid .svc-opt').find((b) => b.dataset.svc.toLowerCase() === name.toLowerCase());
+    if (!btn) return;
+    $$('#svcGrid .svc-opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    chosenSvc = { name: btn.dataset.svc, price: parseFloat(btn.dataset.price || '2.5'), unit: btn.dataset.unit || 'kg' };
+    servicePick.value = chosenSvc.name;
+    qtyLabel.textContent = chosenSvc.unit === 'kg' ? 'Estimated weight (kg)' : 'Number of items';
+    updateSummary();
+  };
+
+  $$('#svcGrid .svc-opt').forEach((btn) => btn.addEventListener('click', () => selectServiceByName(btn.dataset.svc)));
+  $('#qtyMinus')?.addEventListener('click', () => { qty = Math.max(1, qty - 1); updateSummary(); });
+  $('#qtyPlus')?.addEventListener('click', () => { qty = Math.min(50, qty + 1); updateSummary(); });
+
   function updateSummary() {
-    const opt = servicePick.options[servicePick.selectedIndex];
-    const price = parseFloat(opt.dataset.price || '2.5');
-    const qty = Math.max(1, parseInt(estWeight.value || '1', 10));
-    summaryEl.textContent = `Est. $${(price * qty).toFixed(2)} · ${qty} kg/item · ${chosenDay} ${chosenTime}`;
+    estWeight.value = String(qty);
+    const unitText = chosenSvc.unit === 'kg' ? 'kg' : (qty === 1 ? 'item' : 'items');
+    qtyVal.textContent = `${qty} ${unitText}`;
+    summaryEl.textContent = `$${(chosenSvc.price * qty).toFixed(2)}`;
+    orderSub.textContent = `${chosenSvc.name} · ${qty} ${unitText} · ${chosenDay} ${chosenTime}`;
+    const isFree = (chosenSvc.unit === 'kg' && qty >= 5) || (chosenSvc.price * qty >= 20);
+    freePill?.classList.toggle('is-on', isFree);
   }
-  servicePick.addEventListener('change', updateSummary);
-  estWeight.addEventListener('input', updateSummary);
   updateSummary();
+
+  // Clicking "Order now" on service cards or receipts pre-selects that service & scrolls smoothly
+  $$('.tcard__go, .receipt .btn').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const card = link.closest('.tcard, .receipt');
+      const title = $('.tcard__title, .receipt__name', card)?.textContent?.trim();
+      if (title) {
+        if (title.toLowerCase().includes('dry') || title.toLowerCase().includes('bedding')) {
+          selectServiceByName(title.toLowerCase().includes('bedding') ? 'Bedding & Linen' : 'Dry Cleaning');
+        } else if (title.toLowerCase().includes('express')) {
+          selectServiceByName('Express Laundry');
+        } else if (title.toLowerCase().includes('iron')) {
+          selectServiceByName('Wash & Iron');
+        } else if (title.toLowerCase().includes('fold')) {
+          selectServiceByName('Wash & Fold');
+        }
+      }
+      e.preventDefault();
+      $('#order-tracking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Smooth scroll for hash links (keeps html scroll-behavior:auto so ScrollTrigger stays rock-solid)
+  $$('a[href^="#"]').forEach((a) => {
+    if (a.classList.contains('tcard__go') || a.closest('.receipt')) return;
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      if (id === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = $(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 
   $('#orderForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const toast = $('#orderToast');
     const code = 'DL-2026-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const phoneDigits = ($('#custPhone').value.replace(/\D/g, '').slice(-4)) || '4821';
     const name = $('#custName').value.trim() || 'Guest';
-    toast.textContent = `Request received for ${name}! Demo Order Code: ${code}. Final weight & price confirmed after pickup.`;
+    toast.innerHTML = `<span>Request received for <b>${name}</b>! Demo Code: <b>${code}</b> (${phoneDigits}).</span><button type="button" id="trackNewBtn">Track this order →</button>`;
     toast.classList.add('is-on');
+    $('#trackNewBtn')?.addEventListener('click', () => {
+      $('#trackCode').value = code;
+      $('#trackPhone').value = phoneDigits;
+      renderTrack({
+        code,
+        last4: phoneDigits,
+        customerInitial: name[0].toUpperCase() + '***',
+        service: `${chosenSvc.name} (${qty} ${chosenSvc.unit})`,
+        status: 'Received',
+        step: 1,
+        payment: 'Pending',
+        total: `$${(chosenSvc.price * qty).toFixed(2)}`,
+        eta: `${chosenDay}, ${chosenTime}`
+      });
+    });
   });
 
   /* Privacy-safe demo order tracking */
@@ -1395,18 +1568,18 @@ main>section{position:relative;overflow-x:clip}
     else renderTrack(null);
   });
 
-  /* Mascot sparkle burst */
-  const burst = (x, y, n = 10) => {
-    const colors = ['var(--coral)', '#ffd55e', '#9be0bc', '#a9d5f0'];
+  /* Mascot & compare sparkle burst (supports optional container like Mintbloom) */
+  const burst = (x, y, n = 10, host = document.body) => {
+    const colors = host === document.body ? ['var(--coral)', '#ffd55e', '#9be0bc', '#a9d5f0'] : ['#fff', '#ffd55e', '#b8e2f6'];
     if (window.gsap) {
       for (let i = 0; i < n; i++) {
         const el = document.createElement('span');
         el.className = 'burst';
         el.style.color = colors[i % colors.length];
         el.innerHTML = '<svg viewBox="0 0 40 40" width="100%" height="100%"><use href="#i-spark"/></svg>';
-        document.body.appendChild(el);
-        const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
-        const dist = 54 + Math.random() * 72;
+        host.appendChild(el);
+        const ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+        const dist = (host === document.body ? 54 : 38) + Math.random() * (host === document.body ? 72 : 42);
         gsap.fromTo(el,
           { x, y, scale: 0.45, opacity: 1 },
           { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, scale: 0, rotate: 120, opacity: 0, duration: 0.85, ease: 'power3.out', onComplete: () => el.remove() }
@@ -1477,6 +1650,51 @@ main>section{position:relative;overflow-x:clip}
     burst(r.left + r.width / 2, r.top + r.height / 2, 12);
   }));
 
+  /* Hero 3D cursor-follow parallax + mascot eye gaze (Mintbloom-inspired smooth inertia!) */
+  (() => {
+    const heroEl = $('[data-hero]');
+    if (!heroEl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stage = $('.hero__stage', heroEl);
+    const deck = $('.hero__deck', heroEl);
+    const depthItems = $$('[data-depth]', heroEl);
+    const gazeTargets = $$('.fx-mascot .k-eyes, .fx-bottle .k-eyes', heroEl);
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = true;
+    new IntersectionObserver(([en]) => { active = en.isIntersecting; }).observe(heroEl);
+    const loop = () => {
+      cx += (tx - cx) * 0.085;
+      cy += (ty - cy) * 0.085;
+      const nx = cx / Math.max(1, innerWidth / 2);  // -1..1
+      const ny = cy / Math.max(1, innerHeight / 2); // -1..1
+      // Uses CSS `translate` so it NEVER conflicts with GSAP ScrollTrigger `transform`!
+      depthItems.forEach((el) => {
+        const d = parseFloat(el.dataset.depth) || 0;
+        el.style.translate = `${(cx * d).toFixed(2)}px ${(cy * d).toFixed(2)}px`;
+      });
+      // Subtle 3D tilt following cursor direction (left/right/up/down)
+      if (deck) {
+        deck.style.transform = `rotateY(${(nx * 5.2).toFixed(2)}deg) rotateX(${(-ny * 3.8).toFixed(2)}deg)`;
+      }
+      // Kawaii hero mascots subtly look toward cursor!
+      const gx = (nx * 2.2).toFixed(2);
+      const gy = (ny * 1.8).toFixed(2);
+      gazeTargets.forEach((eyes) => {
+        eyes.setAttribute('transform', `translate(${gx} ${gy})`);
+      });
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.25 ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      if (!active || e.pointerType !== 'mouse') return;
+      tx = e.clientX - innerWidth / 2;
+      ty = e.clientY - innerHeight / 2;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    addEventListener('pointerleave', () => {
+      tx = 0; ty = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    void stage;
+  })();
+
   /* GSAP + ScrollTrigger (Mintbloom motion language) */
   if (window.gsap && window.ScrollTrigger && document.documentElement.classList.contains('motion')) {
     gsap.registerPlugin(ScrollTrigger);
@@ -1492,10 +1710,12 @@ main>section{position:relative;overflow-x:clip}
       gsap.to(track, { xPercent: -50, duration: 24, repeat: -1, ease: 'none' });
     }
 
-    // Hero arch window expansion on scroll
+    // Hero arch window expansion + outward spread of side cards & chips (Mintbloom-faithful)
     const hero = $('[data-hero]');
     const arch = $('[data-arch]');
+    const archImg = arch ? $('img', arch) : null;
     const slot = $('.arch-slot');
+    const chips = $$('[data-chip]', hero);
     if (hero && arch && slot) {
       const getInset = () => {
         const hr = hero.querySelector('.hero__stage').getBoundingClientRect();
@@ -1504,40 +1724,106 @@ main>section{position:relative;overflow-x:clip}
         const left = Math.max(0, sr.left - hr.left);
         const right = Math.max(0, hr.right - sr.right);
         const bottom = Math.max(0, hr.bottom - sr.bottom);
-        return `inset(${top}px ${right}px ${bottom}px ${left}px round 22px)`;
+        const rad = Math.min(28, sr.width / 2);
+        return `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${rad.toFixed(1)}px ${rad.toFixed(1)}px 22px 22px)`;
       };
-      gsap.set(arch, { clipPath: getInset() });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true }
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.55,
+          invalidateOnRefresh: true
+        }
       });
-      tl.to(arch, { clipPath: 'inset(10px 10px 10px 10px round 26px)', ease: 'none' }, 0)
-        .from('.arch__text', { y: 40, opacity: 0, ease: 'power2.out' }, 0.45);
+      tl.fromTo(
+        arch,
+        { clipPath: () => getInset() },
+        { clipPath: 'inset(10px 10px 10px 10px round 26px)', duration: 0.65, ease: 'power2.inOut' },
+        0
+      )
+      .to($('.hero__top', hero), { yPercent: -28, opacity: 0, duration: 0.32 }, 0)
+      .to($('.hero__fx', hero), { yPercent: -18, opacity: 0, duration: 0.32 }, 0)
+      .fromTo($('.arch__veil', hero), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.32);
+      if (archImg) tl.fromTo(archImg, { scale: 1.25 }, { scale: 1, duration: 0.72, ease: 'power1.out' }, 0);
+      // Every side card (Steam Ironed, Wash & Fold, etc.) and floating chip spreads outward & zooms out!
+      chips.forEach((c) => {
+        const d = parseFloat(c.dataset.chip) || 0;
+        tl.to(c, {
+          x: () => d * innerWidth * 0.42,
+          y: () => -innerHeight * 0.36,
+          scale: 0.82,
+          rotate: d * 12,
+          opacity: 0,
+          duration: 0.42,
+          ease: 'power1.in'
+        }, 0);
+      });
+      tl.fromTo('.arch__text > *', { y: 46, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.24, ease: 'power2.out' }, 0.52);
     }
 
-    // Pinned horizontal services track (desktop)
+    // Services: interactive vertical-scroll -> horizontal-slide using exact last-card offsetLeft math
+    // Stops IMMEDIATELY when the last card sits flush right at counter 06, then flows straight down!
     const treat = $('[data-treat]');
+    const tPin = $('.treat__pin', treat);
+    const tClip = $('.treat__clip', treat);
     const tTrack = $('[data-treat-track]');
     const tBar = $('[data-treat-bar]');
     const tNow = $('[data-treat-now]');
-    if (treat && tTrack && innerWidth >= 900) {
-      const dist = () => Math.max(0, tTrack.scrollWidth - innerWidth + 60);
-      gsap.to(tTrack, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: treat,
-          start: 'top top',
-          end: () => '+=' + (dist() + 300),
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (tBar) gsap.set(tBar, { scaleX: self.progress });
-            if (tNow) tNow.textContent = String(Math.min(6, Math.max(1, Math.floor(self.progress * 6) + 1))).padStart(2, '0');
-          }
+    const tCards = $$('.tcard:not(.tcard--cta)', tTrack);
+    if (treat && tPin && tClip && tTrack) {
+      let maxDist = 0;
+      let ticking = false;
+      const calc = () => {
+        if (innerWidth < 900) {
+          treat.style.height = '';
+          tTrack.style.left = '0px';
+          if (tBar) tBar.style.transform = 'scaleX(0.16)';
+          if (tNow) tNow.textContent = '01';
+          return;
         }
-      });
+        const last = tTrack.lastElementChild;
+        const padR = parseFloat(getComputedStyle(tTrack).paddingRight) || 0;
+        const totalW = last ? (last.offsetLeft + last.offsetWidth + padR) : tTrack.scrollWidth;
+        const viewW = tClip.clientWidth;
+        maxDist = Math.max(0, Math.ceil(totalW - viewW));
+        // Exact height: 1 sticky screen + exact horizontal travel distance
+        treat.style.height = (tPin.offsetHeight + maxDist) + 'px';
+        paint();
+      };
+      const paint = () => {
+        ticking = false;
+        if (innerWidth < 900) return;
+        const top = treat.getBoundingClientRect().top;
+        const scrolled = Math.max(0, Math.min(maxDist, -top));
+        const progress = maxDist > 0 ? scrolled / maxDist : 1;
+        // Pure CSS `left` (zero GPU transform/compositor overshoot in WebKit/Electron!)
+        tTrack.style.left = (-scrolled).toFixed(1) + 'px';
+        if (tBar) tBar.style.transform = `scaleX(${Math.max(0.16, progress).toFixed(3)})`;
+        if (tNow) {
+          const idx = progress >= 0.96
+            ? tCards.length
+            : Math.min(tCards.length, Math.max(1, 1 + Math.floor(progress * tCards.length)));
+          tNow.textContent = String(idx).padStart(2, '0');
+        }
+      };
+      addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(paint);
+        }
+      }, { passive: true });
+      addEventListener('resize', calc, { passive: true });
+      addEventListener('load', calc);
+      calc();
     }
+
+    // Always start fresh at the very top on load/refresh so all scroll animations play cleanly
+    window.addEventListener('load', () => {
+      if (!location.hash) window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    });
 
     // How it works sticky image wipe + ruler
     const visit = $('[data-visit]');
@@ -1577,18 +1863,51 @@ main>section{position:relative;overflow-x:clip}
       });
     }
 
-    // Bento counters + ring
+    // Bento counters (0 -> target), ring fill, spark bars rise & mascots pop (Mintbloom-faithful)
     $$('[data-count]').forEach((el) => {
       const raw = el.dataset.count, end = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
       const o = { v: 0 };
+      el.textContent = (0).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       ScrollTrigger.create({
-        trigger: el, start: 'top 86%', once: true,
+        trigger: el.closest('.bx') || el,
+        start: 'top 90%',
+        once: true,
         onEnter: () => gsap.to(o, {
-          v: end, duration: 1.5, ease: 'power3.out',
+          v: end, duration: 1.65, ease: 'power3.out',
           onUpdate: () => { el.textContent = o.v.toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
         })
       });
     });
+    const ringM = $('#ring-m circle');
+    if (ringM) {
+      gsap.fromTo(ringM, { '--v': 0 }, {
+        '--v': 98, duration: 1.5, ease: 'power3.out',
+        scrollTrigger: { trigger: '.bx--ring', start: 'top 88%', once: true }
+      });
+    }
+    const sparkBars = $$('.spark i');
+    if (sparkBars.length) {
+      gsap.fromTo(sparkBars, { scaleY: 0 }, {
+        scaleY: 1, duration: 0.75, stagger: 0.055, ease: 'power3.out',
+        scrollTrigger: { trigger: '.bx--wait', start: 'top 90%', once: true }
+      });
+    }
+    const bentoEmos = $$('.emos .k-svg');
+    if (bentoEmos.length) {
+      gsap.fromTo(bentoEmos, { scale: 0, rotate: -60 }, {
+        scale: 1, rotate: 0, duration: 0.7, stagger: 0.09, ease: 'back.out(2.2)',
+        scrollTrigger: { trigger: '.bx--count', start: 'top 90%', once: true }
+      });
+    }
+
+    // Tracker studio background gentle parallax drift
+    const trackerBg = $('.tracker-card__bg');
+    if (trackerBg) {
+      gsap.fromTo(trackerBg, { yPercent: -6 }, {
+        yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: '.tracker-card', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    }
 
     // Hanging ID badge gentle swing
     const swing = [[-5, -1], [4, 1.2], [-3.5, -0.8], [5, 1.5]];
@@ -1614,12 +1933,28 @@ main>section{position:relative;overflow-x:clip}
       col.addEventListener('mouseleave', () => tw.resume());
     });
 
-    // Receipts slide out
+    // Pricing receipts print out of the black slot (Mintbloom toast-printer animation!)
+    const receiptList = $('[data-receipts]');
     const receipts = $$('.receipt');
-    if (receipts.length) {
-      gsap.from(receipts, {
-        y: -48, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.3)',
-        scrollTrigger: { trigger: '[data-receipts]', start: 'top 92%', once: true }
+    if (receiptList && receipts.length) {
+      gsap.set(receipts, { yPercent: -101 });
+      const settle = { scaleY: 1, duration: 0.78, ease: 'elastic.out(1, 0.44)', transformOrigin: '50% 0%' };
+      ScrollTrigger.create({
+        trigger: receiptList,
+        start: 'top 95%',
+        once: true,
+        onEnter: () => {
+          const tl = gsap.timeline();
+          receipts.forEach((c, i) => {
+            const at = i * 0.12;
+            const printer = c.closest('.printer');
+            const emo = $('.receipt__emo', c);
+            if (printer) tl.fromTo(printer, { y: 0 }, { keyframes: { y: [0, 8, 0] }, duration: 0.34, ease: 'power2.out' }, at);
+            tl.to(c, { yPercent: 0, duration: 0.36, ease: 'power2.out' }, at + 0.06)
+              .fromTo(c, { scaleY: 1.07 }, { ...settle, immediateRender: false }, at + 0.36);
+            if (emo) tl.fromTo(emo, { scale: 0, rotate: -70 }, { scale: 1, rotate: 0, duration: 0.65, ease: 'back.out(2.4)' }, at + 0.42);
+          });
+        }
       });
     }
   }
